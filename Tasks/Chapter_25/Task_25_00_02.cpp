@@ -1,42 +1,28 @@
-#include <iostream>
 #include "Graph.h"
+#include "Window.h"
 
-void poor(Graph_lib::Shape* p, int sz)
-{
-	for (int i = 0; i < sz; ++i)
-	{
-		p[i].draw();
-	}
-}
+#include <array>
+#include <functional>
+#include <string_view>
 
-void f(Graph_lib::Shape* q, std::vector<Graph_lib::Circle>& s0)
+int main(int argc, char** argv)
 {
-	Graph_lib::Polygon s1[10]; // OK
-	//Graph_lib::Shape s2[10]; // Error - no default constructor
-	Graph_lib::Shape* p1 = new Graph_lib::Rectangle{ Point{ 0, 0 }, Point{ 10, 20 } }; // OK 
-	// poor(&s0[0], s0.size()); // Error
-	// poor(s1, 10); // Error
-	// poor(s2, 20); // Error - no default constructor
-	poor(p1, 1); // OK
-	delete p1; // OK
-	p1 = 0; // OK
-	// poor(p1, 1); // Error
-	// poor(q, max); // Error - no 'max'
-}
+    Graph_lib::Rectangle rect(Point(40, 40), 100, 120);
+    Graph_lib::Circle circle(Point(230, 100), 60);
+    rect.set_fill_color(Graph_lib::Color::blue);
+    circle.set_fill_color(Graph_lib::Color::red);
 
-int main()
-try
-{
-	Graph_lib::Shape* q = new Graph_lib::Rectangle{ Point{ 0, 0 }, Point{ 10, 20 } };
-	std::vector<Graph_lib::Circle> s0;
-	f(q, s0);
-}
-catch (const std::exception& e)
-{
-	std::cout << "Exception occured: " << e.what() << '\n';
-	return 1;
-}
-catch (...)
-{
-	return 2;
+    // Indexing a Shape* into a derived array would use the wrong element size.
+    // Instead, keep a separate reference to each object and let FLTK draw it.
+    const std::array<std::reference_wrapper<Graph_lib::Shape>, 2> shapes{rect, circle};
+    Graph_lib::Window window(Point(100, 100), 330, 200, "Shape references");
+    for (Graph_lib::Shape& shape : shapes) window.attach(shape);
+
+    if (argc == 2 && std::string_view(argv[1]) == "--smoke-test") {
+        if (!window.shown()) return 1;
+        Fl::add_timeout(0.1, [](void* data) {
+            static_cast<Graph_lib::Window*>(data)->hide();
+        }, &window);
+    }
+    return Fl::run();
 }

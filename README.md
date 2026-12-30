@@ -65,13 +65,14 @@ wait for input or write output files.
 ## Chapter index
 
 [Windows CI](.github/workflows/ci.yml) builds the console programs and runs
-29 checks. Linux CI adds FLTK, three more compiler diagnostics and a window
-startup and shutdown check, for 33 checks. AddressSanitizer and UndefinedBehaviorSanitizer
+29 checks. Linux CI adds FLTK, three more compiler diagnostics and two window
+startup and shutdown checks, for 34 checks. AddressSanitizer and UndefinedBehaviorSanitizer
 cover the 27 console programs listed in [Checks.cmake](tests/Checks.cmake).
+The two GUI checks open and close the support demo and [exercise 25.00.02](Tasks/Chapter_25/Task_25_00_02.cpp).
 The table counts runnable targets separately from the programs whose output
 or exit behavior is tested. Most programs receive build coverage only.
 
-| Chapter | Console | FLTK | Behavior tests | Expected compiler errors |
+| Chapter | Console | FLTK | Console behavior tests | Expected compiler errors |
 | --- | ---: | ---: | ---: | ---: |
 | [02](Tasks/Chapter_02/) | 1 | 0 | 1 | 0 |
 | [03](Tasks/Chapter_03/) | 14 | 0 | 5 | 1 |

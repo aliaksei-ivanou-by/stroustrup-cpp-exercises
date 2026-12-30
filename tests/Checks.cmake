@@ -23,3 +23,8 @@ if(TARGET graph_demo)
     add_test(NAME graph_startup COMMAND graph_demo --smoke-test)
     set_tests_properties(graph_startup PROPERTIES TIMEOUT 15 LABELS gui)
 endif()
+
+if(TARGET task_25_00_02)
+    add_test(NAME shape_references COMMAND task_25_00_02 --smoke-test)
+    set_tests_properties(shape_references PROPERTIES TIMEOUT 15 LABELS gui)
+endif()

@@ -1,3 +1,5 @@
+#include <iterator>
+#include <algorithm>
 #pragma once
 #include <iostream>
 #include <vector>
@@ -11,7 +13,14 @@ private:
 	std::list<Line>::iterator ln;
 	Line::iterator pos;
 public:
-	Text_iterator(std::list<Line>::iterator ll, Line::iterator pp):
+    using value_type = char;
+    using reference = char&;
+    using pointer = char*;
+    using difference_type = std::ptrdiff_t;
+    using iterator_category = std::input_iterator_tag;
+
+    Text_iterator operator++(int) { auto previous = *this; ++*this; return previous; }
+    Text_iterator(std::list<Line>::iterator ll, Line::iterator pp):
 		ln{ ll },
 		pos{ pp }
 	{}

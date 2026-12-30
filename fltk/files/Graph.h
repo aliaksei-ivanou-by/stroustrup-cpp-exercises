@@ -135,7 +135,14 @@ namespace Graph_lib {
             if (d) push_back(d);
         }
 
-        ~Vector_ref() { for (int i = 0; i < owned.size(); ++i) delete owned[i]; }
+        ~Vector_ref() { clear(); }
+
+        void clear()
+        {
+            for (auto* item : owned) delete item;
+            owned.clear();
+            v.clear();
+        }
 
         void push_back(T& s) { v.push_back(&s); }
         void push_back(T* p) { v.push_back(p); owned.push_back(p); }
@@ -174,6 +181,7 @@ namespace Graph_lib {
         Shape();
         virtual void draw_lines() const;   // draw the appropriate lines
         void add(Point p);                 // add p to points
+        void clear_points() { points.clear(); }
         void set_point(int i, Point p);     // points[i]=p;
     private:
         vector<Point> points;              // not used by all shapes

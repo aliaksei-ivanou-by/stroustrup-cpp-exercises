@@ -11,5 +11,11 @@ int main()
 	std::cout<<"Today: "<<today<<"\n";
 	std::cout<<"Tomorrow: "<<tomorrow<<"\n";
 	Chrono941::Date invalid_date;
-	Chrono941::init_day(invalid_date, 2020, 01, -5);
+	try {
+        Chrono941::init_day(invalid_date, 2020, 1, -5);
+    } catch (const char* message) {
+        std::cout << message;
+        return 0;
+    }
+    return 1;
 }

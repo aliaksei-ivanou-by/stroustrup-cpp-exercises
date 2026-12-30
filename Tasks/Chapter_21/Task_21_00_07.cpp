@@ -38,6 +38,13 @@ struct Item
 	}
 };
 
+template<class T1, class T2>
+std::ostream& operator<<(std::ostream& outputStream, const std::pair<T1, T2>& p)
+{
+	outputStream << std::setw(12) << p.first << '\t' << p.second;
+	return outputStream;
+}
+
 template<typename Iterator>
 void print(Iterator first, Iterator last)
 {
@@ -47,13 +54,6 @@ void print(Iterator first, Iterator last)
 		++first;
 	}
 	std::cout << '\n';
-}
-
-template<class T1, class T2>
-std::ostream& operator<<(std::ostream& outputStream, const std::pair<T1, T2>& p)
-{
-	outputStream << std::setw(12) << p.first << '\t' << p.second;
-	return outputStream;
 }
 
 void get_map(std::map<std::string, int>& myMap)

@@ -226,10 +226,10 @@ void push_back_name(struct List* list, char* name)
 
 void push_front_name(struct List* list, char* name)
 {
-	return push_front(list, (struct List*)make_name(name));
+	return push_front(list, (struct Link*)make_name(name));
 }
 
 void insert_name(struct List* list, struct Link* p, char* name)
 {
-	return insert(list, p, (struct List*)make_name(name));
+	return insert(list, p, (struct Link*)make_name(name));
 }

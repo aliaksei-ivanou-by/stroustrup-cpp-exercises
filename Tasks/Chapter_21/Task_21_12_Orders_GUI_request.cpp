@@ -7,15 +7,15 @@
 #include <list>
 #include <set>
 #include <numeric>
-#include "GUI/Simple_window.h"
-#include "GUI/Graph.h"
+#include "Simple_window.h"
+#include "Graph.h"
 #include "Task_21_09-10-11-12_Order.h"
 
-class Window_Order_request : public Window
+class Window_Order_request : public Graph_lib::Window
 {
 public:
 	Window_Order_request():
-		Window{ Point{ 50, 50 }, 575, 700, "Orders" },
+		Graph_lib::Window{ Point{ 50, 50 }, 575, 700, "Orders" },
 		inboxFileName{ Point{ 75, 20 }, 450, 30, "File" },
 		buttonDisplayOrders{ Point{ 75, 60 }, 150, 30, "Orders", cbDisplayOrders },
 		buttonDisplayOrdersByClientName{ Point{ 225, 60 }, 150, 30, "Orders by Client Name", cbDisplayOrdersByClientName },

@@ -1,6 +1,6 @@
 short int y = 40000;
 int i = 1000000;
-cout << y << " " << i * i << '\n';
+cout << y << " " << 1LL * i * i << '\n';
 
 cout << "Sizes : " << sizeof(int) << ' ' << 
 						sizeof(float) << '\n';
@@ -18,7 +18,7 @@ void f(int i, double fpd)
 	char c = i;
 	short s = i;
 	i = i + i;
-	long lg = i * i;
+	long long lg = 1LL * i * i; // Widen before multiplying.
 	float fps = fpd;
 	i = fpd;
 	fps = i;

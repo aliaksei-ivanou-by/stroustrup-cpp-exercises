@@ -1,3 +1,5 @@
+#include <random>
+#include <algorithm>
 #include <iostream>
 #include <vector>
 #include <chrono>
@@ -77,7 +79,7 @@ try
 		timer("\tStep 1 _ Get array");
 
 		timer.reset();
-		std::random_shuffle(arr1.begin(), arr1.end());
+		std::shuffle(arr1.begin(), arr1.end(), std::mt19937{std::random_device{}()});
 		for (int i = size - 1; i >= 0; --i)
 		{
 			delete[] arr1[i];

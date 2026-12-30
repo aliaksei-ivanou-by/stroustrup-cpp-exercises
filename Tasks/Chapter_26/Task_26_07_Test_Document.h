@@ -74,7 +74,7 @@ private:
 			std::string command = tests[i].command;
 			if (command == "find_text")
 			{
-				auto it = document.find_text(tests[i].argument01);
+				auto it = document.find_text(document.begin(), document.end(), tests[i].argument01);
 				it != document.end() ? result = 1 : result = 0;
 			}
 			else
@@ -93,8 +93,8 @@ private:
 					{
 						if (command == "find_replace_text")
 						{
-							auto it = document.find_replace_text(tests[i].argument01, tests[i].argument02);
-							it != document.end() ? result = 1 : result = 0;
+							result = document.find_text_replace(document.begin(), document.end(),
+								tests[i].argument01, tests[i].argument02) != 0;
 						}
 						else
 						{}

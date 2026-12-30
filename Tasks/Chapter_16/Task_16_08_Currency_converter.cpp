@@ -1,3 +1,4 @@
+#include <sstream>
 #ifndef TASK_16_08_STDAFX_H
 #include "Task_16_08_stdafx.h"
 #include "Task_16_08_Currency_converter.h"
@@ -88,16 +89,10 @@ void Graph_lib::Currency_converter::get_currencies()
 	}
 	string s;
 	getline(ifs, s);
-	char* cstr = const_cast<char*>(s.c_str());
-	char* pch;
-	char* next_token = NULL;
-	pch = strtok_s(cstr, "\t", &next_token);
-	while (pch != NULL)
-	{
-		string ss = pch;
-		currencies.push_back(ss);
-		pch = strtok_s(NULL, "\t", &next_token);
-	}
+    std::istringstream row(s);
+    for (std::string code; std::getline(row, code, '\t'); ) {
+        if (!code.empty()) currencies.push_back(code);
+    }
 }
 
 int Graph_lib::Currency_converter::from_cur_pressed()

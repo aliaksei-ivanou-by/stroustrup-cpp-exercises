@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include "GUI/Graph.h"
+#include "Graph.h"
 
 enum class ShapeType
 {

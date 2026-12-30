@@ -9,7 +9,7 @@ int main()
 		std::cout<<"3 Success"<<"\n";
 		std::cout<<"4 success"<<"\n";
 		int res=7; std::vector<int> v(10); v[5]=res; std::cout<<"5 Success!\n";
-		v[5]=7; if (v[5]=7) std::cout<<"6 Success!\n";
+		v[5]=7; if (v[5]==7) std::cout<<"6 Success!\n";
 		if (true) std::cout<<"7 Success!\n"; else std::cout<<"7 Fail!\n";
 		bool c=false; if (!c) std::cout<<"8 Success!\n"; else std::cout<<"8 Fail!\n";
 		std::string s="ape"; c="fool"<s; if (!c) std::cout<<"9 Success!\n";
@@ -36,7 +36,7 @@ int main()
 		std::cerr<<"Error: "<<e.what()<<"\n";
 		return 1;
 	}
-	catch(std::exception& e)
+	catch(...)
 	{
 		std::cerr<<"Unknown exception!"<<"\n";
 		return 2;

@@ -4,8 +4,8 @@ int main ()
 {
 	int max;
 	std::cout<<"Please, enter a max number : \n";
-	std::cin>>max;
-	int a[max+1];
+	if (!(std::cin >> max) || max < 0 || max > 10000000) return 1;
+	std::vector<int> a(max + 1);
 	for (int i=2; i<=max; i++)
 	{
 		a[i]=i;

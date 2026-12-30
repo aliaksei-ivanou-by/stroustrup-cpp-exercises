@@ -1,3 +1,5 @@
+#include <cfloat>
+#include <memory>
 #include <iostream>
 #include <vector>
 #include <fstream>

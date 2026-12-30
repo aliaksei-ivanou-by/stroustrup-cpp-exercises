@@ -23,12 +23,12 @@ try
 	win.set_label("My window #3");
 	win.wait_for_button();
 
-	Function cos(cos, 0, 100, Point(20, 150), 1000, 50, 50);
-	win.attach(cos);
+	Function curve(std::cos, 0, 100, Point(20, 150), 1000, 50, 50);
+	win.attach(curve);
 	win.set_label("My window #4");
 	win.wait_for_button();
 
-	cos.set_color(Color::blue);
+	curve.set_color(Color::blue);
 	Graph_lib::Polygon poly;
 	poly.add(Point(300, 200));
 	poly.add(Point(290, 190));
@@ -68,7 +68,7 @@ try
 	win.set_label("My window #8");
 	win.wait_for_button();
 
-	t.set_font(Font::courier_bold);
+	t.set_font(Graph_lib::Font::courier_bold);
 	t.set_font_size(16);
 	win.set_label("My window #9");
 	win.wait_for_button();

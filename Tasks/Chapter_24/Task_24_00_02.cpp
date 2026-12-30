@@ -1,3 +1,4 @@
+#include <limits>
 #include <iostream>
 #include <iomanip>
 
@@ -11,25 +12,14 @@ void f(int i, double fpd)
 	short s = i;
 	std::cout << "s = " << s << '\n';
 
-	std::cout << "i + i = " << i + i << '\t';
-	i = i + i;
-	std::cout << "i = i + i = " << i << '\n';
-
-	std::cout << "i * i = " << i * i << '\t';
-	long lg = i * i;
-	std::cout << "lg = i * i = " << lg << '\n';
-
-	std::cout << "fpd = " << fpd << '\t';
-	float fps = fpd;
-	std::cout << "fps = " << fps << '\n';
-
-	std::cout << "fpd = " << fpd << '\t';
-	i = fpd;
-	std::cout << "i = " << i << '\n';
-
-	std::cout << "i = " << i << '\t';
-	fps = i;
-	std::cout << "fps = " << fps << '\n';
+    // Widen before arithmetic. Both results fit for a 32-bit int.
+    std::cout << "i + i = " << 2LL * i << '\n';
+    std::cout << "i * i = " << 1LL * i * i << '\n';
+    std::cout << "fpd = " << fpd << '\n';
+    if (fpd >= std::numeric_limits<float>::lowest() && fpd <= std::numeric_limits<float>::max())
+        std::cout << "fps = " << static_cast<float>(fpd) << '\n';
+    if (fpd >= std::numeric_limits<int>::min() && fpd <= std::numeric_limits<int>::max())
+        std::cout << "i = " << static_cast<int>(fpd) << '\n';
 }
 
 void g()

@@ -1,4 +1,6 @@
-﻿#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
 char* my_strcpy(char* p, const char* q)
 {
@@ -14,8 +16,10 @@ int main()
 	ch2 = (char*)malloc(sizeof(char) * (strlen(ch1) + 1));
 	if (!ch2)
 	{
-		perror("Can't allocate memory\n");
+		perror("Allocation failed");
+		return 1;
 	}
 	ch2 = my_strcpy(ch2, ch1);
 	printf("ch1: %s, ch2: %s", ch1, ch2);
+	free(ch2);
 }

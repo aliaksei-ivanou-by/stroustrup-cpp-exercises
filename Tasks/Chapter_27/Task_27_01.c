@@ -1,4 +1,6 @@
-﻿#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
 size_t my_strlen(const char* ch)
 {
@@ -46,10 +48,10 @@ char* my_strcpy(char* outCh, const char* inCh)
 int main()
 {
 	char* ch1 = "abc";
-	printf("length of \"%s\" is %d\n", ch1, my_strlen(ch1));
+	printf("length of \"%s\" is %zu\n", ch1, my_strlen(ch1));
 
 	char* ch2 = "xyz";
-	int res = strcmp(ch1, ch2);
+	int res = my_strcmp(ch1, ch2);
 	if (res == 0)
 	{
 		printf("'%s' and '%s' are equal\n", ch1, ch2);
@@ -66,7 +68,9 @@ int main()
 		}
 	}
 
-	char* ch3 = (char*)malloc(sizeof(char) * my_strlen(ch1));
+	char* ch3 = (char*)malloc(my_strlen(ch1) + 1);
+	if (!ch3) return 1;
 	my_strcpy(ch3, ch1);
 	printf("ch3 is \"%s\"\n", ch3);
+	free(ch3);
 }

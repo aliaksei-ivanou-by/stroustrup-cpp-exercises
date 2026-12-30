@@ -1,3 +1,4 @@
+#include <cstring>
 #include <iostream>
 
 bool is_palindrome(const char s[], int n)
@@ -19,7 +20,7 @@ bool is_palindrome(const char s[], int n)
 std::istream& read_word(std::istream& is, char* buffer, int max)
 {
 	is.width(max);
-	is >> buffer;
+	if (!(is >> buffer)) return is;
 	if (strlen(buffer) == (max - 1))
 	{
 		std::cout << "String cut off after " << max - 1 << " chars\n";
@@ -42,7 +43,7 @@ try
 	for (char s[max]; read_word(std::cin, s, max); )
 	{
 		std::cout << s << " is";
-		if (!is_palindrom(s, strlen(s)))
+		if (!is_palindrome(s, strlen(s)))
 		{
 			std::cout << " not";
 		}

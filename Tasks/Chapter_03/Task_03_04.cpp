@@ -2,8 +2,9 @@
 int main()
 {
 	std::cout<<"Please, enter 2 int numbers: \n";
-	int val1=0, val2=0;
-	std::cin>>val1>>val2;
+	int a, b;
+	if (!(std::cin >> a >> b)) return 1;
+	const long long val1 = a, val2 = b;
 	if (val1>val2)
 	{
 		std::cout<<"Max is val1 = "<<val1<<"\n";
@@ -17,6 +18,10 @@ int main()
 	std::cout<<"Sum val1 and val2 = "<<val1+val2<<"\n";
 	std::cout<<"Difference val1 and val2 = "<<val1-val2<<"\n";
 	std::cout<<"Multiplication val1 and val2 = "<<val1*val2<<"\n";
+	if (val2 == 0) {
+		std::cerr << "Division by zero\n";
+		return 1;
+	}
 	std::cout<<"Number division val1 and val2 = "<<val1/val2<<"\n";
 	return 0;
 }

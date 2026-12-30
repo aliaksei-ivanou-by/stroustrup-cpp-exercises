@@ -1,3 +1,4 @@
+#include <string>
 #include "iostream"
 #include "fstream"
 
@@ -9,6 +10,7 @@ try
 	//std::cin>>input;
 	input="Task_11_02.cpp";
 	std::ifstream ifs(input.c_str());
+	if (!ifs) return 1;
 	//std::cout<<"Enter word match: ";
 	std::string word_match;
 	//std::cin>>word_match;

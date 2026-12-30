@@ -90,16 +90,4 @@ namespace Chrono
 		dd=Date(y,Date::Month(m),d);
 		return is;
 	}
-	Day day_of_week(const Date& d)
-	{
-		// ...
-	}
-	Date next_Sunday(const Date& d)
-	{
-		// ...
-	}
-	Date next_weekday(const Date& d)
-    {
-       // ...
-    }
 }

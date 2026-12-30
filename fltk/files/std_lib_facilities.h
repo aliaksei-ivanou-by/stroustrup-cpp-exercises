@@ -124,7 +124,7 @@ template< class T> struct Vector : public std::vector<T> {
 };
 
 // disgusting macro hack to get a range checked vector:
-#define vector Vector
+// Use Vector explicitly when range checking is needed.
 
 // trivially range-checked string (no iterator checking):
 struct String : std::string {
@@ -200,7 +200,7 @@ inline void error(const string& s, int i)
 	error(os.str());
 }
 
-#if _MSC_VER<1500
+#if defined(_MSC_VER) && _MSC_VER < 1500
 // disgusting macro hack to get a range checked string:
 #define string String
 // MS C++ 9.0 have a built-in assert for string range check

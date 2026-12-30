@@ -1,8 +1,9 @@
-﻿#include <stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-int ascending(const char* a, const char* b)
+int ascending(const void* a, const void* b)
 {
-	return (a - b);
+	return *(const unsigned char*)a - *(const unsigned char*)b;
 }
 
 int main()

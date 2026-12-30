@@ -4,7 +4,6 @@
 #include "Simple_window.h"
 #include "Graph.h"
 #include <iostream>
-#include "Task_13_06_Box.h"
 
 constexpr double pi = 3.141592653589;
 

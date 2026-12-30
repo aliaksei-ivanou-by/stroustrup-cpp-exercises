@@ -1,0 +1,7 @@
+/build*/
+/.vs/
+CMakeUserPresets.json
+__pycache__/
+*.o
+*.obj
+*.exe

@@ -15,6 +15,7 @@ namespace Graph_lib {
     Window::Window(int ww, int hh, const string& title)
         :Fl_Window(ww, hh, title.c_str()), w(ww), h(hh)
     {
+        copy_label(title.c_str());
         init();
     }
 
@@ -23,6 +24,7 @@ namespace Graph_lib {
     Window::Window(Point xy, int ww, int hh, const string& title)
         :Fl_Window(xy.x, xy.y, ww, hh, title.c_str()), w(ww), h(hh)
     {
+        copy_label(title.c_str());
         init();
     }
 

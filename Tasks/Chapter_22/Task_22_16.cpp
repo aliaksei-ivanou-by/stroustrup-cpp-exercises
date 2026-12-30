@@ -5,8 +5,8 @@
 #include <algorithm>
 #include <sstream>
 #include <iomanip>
-#include "GUI/Simple_window.h"
-#include "GUI/Graph.h"
+#include "Simple_window.h"
+#include "Graph.h"
 #include "Task_22_15-16.h"
 
 int main()

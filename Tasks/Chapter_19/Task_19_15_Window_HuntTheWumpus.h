@@ -21,7 +21,7 @@ const std::string gameOverWumpusDead = "Wumpus is dead";
 
 const std::string gameContinueBat = "The bat threw you into another room!";
 
-class Window_HuntTheWumpus : public Window
+class Window_HuntTheWumpus : public Graph_lib::Window
 {
 public:
 	Window_HuntTheWumpus();
@@ -69,7 +69,7 @@ private:
 	HuntTheWumpus::States gameState;
 	bool checkArrowRoute(std::vector<HuntTheWumpus::Room*> rooms);
 
-	HuntTheWumpus::GameWumpus* game;
+	HuntTheWumpus::GameWumpus* game = nullptr;
 
 	std::vector<Out_box*> map;
 	std::vector<Out_box*> mapHasBat;

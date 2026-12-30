@@ -1,5 +1,4 @@
 #include "Task_13_04_ConPoints.h"
-#include "main.h"
 
 int main()
 try

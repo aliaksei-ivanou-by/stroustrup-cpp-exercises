@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-#include "GUI/Graph.h"
+#include "Graph.h"
 
 template<typename T>
 class Array_ref

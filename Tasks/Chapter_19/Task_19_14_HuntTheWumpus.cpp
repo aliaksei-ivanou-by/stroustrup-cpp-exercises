@@ -1,3 +1,5 @@
+#include <random>
+#include <algorithm>
 #ifndef TASK_19_14_STDAFX_H
 #include "Task_19_14_stdafx.h"
 #include "Task_19_14_HuntTheWumpus.h"
@@ -59,7 +61,7 @@ namespace HuntTheWumpus
 		{
 			rooms_labels.push_back(static_cast<int>(i + 1));
 		}
-		random_shuffle(rooms_labels.begin(), rooms_labels.end());
+		std::shuffle(rooms_labels.begin(), rooms_labels.end(), std::mt19937{std::random_device{}()});
 		rooms[0] = Room(rooms_labels[0], &rooms[1], &rooms[7], &rooms[19]);
 		rooms[1] = Room(rooms_labels[1], &rooms[0], &rooms[2], &rooms[14]);
 		rooms[2] = Room(rooms_labels[2], &rooms[1], &rooms[3], &rooms[6]);
@@ -85,7 +87,7 @@ namespace HuntTheWumpus
 		{
 			temp.push_back(static_cast<int>(i));
 		}
-		random_shuffle(temp.begin(), temp.end());
+		std::shuffle(temp.begin(), temp.end(), std::mt19937{std::random_device{}()});
 		// add 1 player, 4 pits, 1 wumpus
 		player.location = &rooms[temp[0]];
 		rooms[temp[3]].has_pit = true;

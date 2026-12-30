@@ -3,15 +3,15 @@
 #include <map>
 #include <fstream>
 #include <sstream>
-#include "GUI/Simple_window.h"
-#include "GUI/Graph.h"
+#include "Simple_window.h"
+#include "Graph.h"
 #include "Task_21_13-14-15_number_unique_words.h"
 
-class Window_TextClean : public Window
+class Window_TextClean : public Graph_lib::Window
 {
 public:
 	Window_TextClean():
-		Window{ Point{ 50, 50 }, 600, 400, "Text Analyze" },
+		Graph_lib::Window{ Point{ 50, 50 }, 600, 400, "Text Analyze" },
 		inboxFileName{ Point{ 75, 20 }, 450, 30, "File" },
 		buttonCase1{ Point{ 75, 60 }, 450, 30, "String was used ...", cbCase1CountWord },
 		buttonCase2{ Point{ 75, 100 }, 450, 30, "The most frequently used word?", cbCase2FindMostFrequentlyWord },

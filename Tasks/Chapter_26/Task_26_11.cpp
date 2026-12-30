@@ -1,3 +1,4 @@
+#include <memory>
 #include <iostream>
 #include "Matrix.h"
 #include "MatrixIO.h"

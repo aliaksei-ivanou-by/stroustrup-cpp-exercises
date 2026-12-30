@@ -1,5 +1,5 @@
 #include <iostream>
-#include "GUI/Graph.h"
+#include "Graph.h"
 
 void poor(Graph_lib::Shape* p, int sz)
 {

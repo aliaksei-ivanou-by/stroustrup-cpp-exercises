@@ -1,3 +1,4 @@
+#include <memory>
 #ifndef TASK_19_16_VECTOR_H
 #define TASK_19_16_VECTOR_H
 
@@ -9,7 +10,7 @@ template<typename T>
 class vector
 {
 private:
-	T* elem;
+	std::unique_ptr<T[]> elem;
 	int sz;
 	int space;
 public:
@@ -19,14 +20,10 @@ public:
 		space{ 0 }
 	{}
 	vector(int n) :
-		elem{ std::make_unique<T[]>(n).release() },
+		elem{ std::make_unique<T[]>(n) },
 		sz{ n },
 		space{ n }
 	{
-		if (!elem)
-		{
-			throw std::bad_alloc;
-		}
 		T temp = T();
 		for (int i = 0; i < sz; ++i)
 		{
@@ -47,35 +44,23 @@ template<typename T>
 class vectorShort
 {
 private:
-	vector<T>* v;
+	std::unique_ptr<vector<T>> v;
 public:
 	vectorShort() :
-		v{ std::make_unique<vector<T>>().release() }
+		v{ std::make_unique<vector<T>>() }
 	{
-		if (!v)
-		{
-			throw std::bad_alloc;
-		}
 	}
 	vectorShort(int n) :
-		v{ std::make_unique<vector<T>>(n).release() }
+		v{ std::make_unique<vector<T>>(n) }
 	{
-		if (!v)
-		{
-			throw std::bad_alloc;
-		}
 	}
 	int size()
 	{
-		return v->sz;
+		return v->size();
 	}
 	int capacity()
 	{
-		return v->space;
-	}
-	~vectorShort()
-	{
-		delete v;
+		return v->capacity();
 	}
 };
 

@@ -1,9 +1,9 @@
 #include <iostream>
 
-void infinite()
+void print_range()
 {
 	unsigned char max = 160;
-	for (signed char i = 0; i < max; ++i) // ranges of 'i' - [-128, 127]
+	for (int i = 0; i < max; ++i) // signed char cannot reach 160
 	{
 		std::cout << int(i) << '\n';
 	}
@@ -12,7 +12,7 @@ void infinite()
 int main()
 try
 {
-	infinite();
+	print_range();
 }
 catch (const std::exception& e)
 {

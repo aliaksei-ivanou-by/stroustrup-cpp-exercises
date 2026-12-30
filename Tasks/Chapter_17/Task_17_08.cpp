@@ -9,9 +9,8 @@ try
 	char c;
 	constexpr char exit = '!';
 
-	while (true)
+	while (std::cin >> c)
 	{
-		std::cin >> c;
 		if (c == exit)
 		{
 			break;

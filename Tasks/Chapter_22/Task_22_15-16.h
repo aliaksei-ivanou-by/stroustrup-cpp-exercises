@@ -1,8 +1,8 @@
 #pragma once
 #include <iostream>
 #include <algorithm>
-#include "GUI/Simple_window.h"
-#include "GUI/Graph.h"
+#include "Simple_window.h"
+#include "Graph.h"
 
 constexpr int maxX = 600;
 constexpr int maxY = 600;

@@ -1,3 +1,4 @@
+#include <cstring>
 #include <iostream>
 #include "std_lib_facilities.h"
 
@@ -20,7 +21,7 @@ bool is_palindrome(const char s[], int n)
 std::istream& read_word(std::istream& is, char* buffer, int max)
 {
 	is.width(max);
-	is >> buffer;
+	if (!(is >> buffer)) return is;
 	return is;
 }
 

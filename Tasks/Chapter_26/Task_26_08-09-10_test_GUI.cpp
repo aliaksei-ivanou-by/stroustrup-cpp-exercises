@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
-#include "GUI/Graph.h"
-#include "GUI/Simple_window.h"
+#include "Graph.h"
+#include "Simple_window.h"
 #include "Task_26_test_GUI.h"
 
 void compare(const std::string& fileName1, const std::string& fileName2)

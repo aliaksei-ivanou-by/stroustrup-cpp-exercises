@@ -1,9 +1,9 @@
+#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+struct Shape;
 typedef void (*func)(struct Shape*);
-#define CREATE_OBJECT(object, name) object* name = (object*)malloc(sizeof(object));
-#define ADD_FUNCTION(name, p_func, func) name->shape.functions->p_func = &func;
 
 struct Functions
 {
@@ -44,7 +44,7 @@ void draw_shape(struct Shape* shape)
 void draw_circle(struct Shape* shape)
 {
 	struct Circle* circle = (struct Circle*)shape;
-	printf("Cicle :: Draw\nx = %d, y = %d, radius = %d\n", 
+	printf("Circle :: Draw\nx = %d, y = %d, radius = %d\n",
 		circle->shape.x, circle->shape.y, circle->radius);
 }
 
@@ -55,42 +55,15 @@ void draw_rectangle(struct Shape* shape)
 		rectangle->shape.x, rectangle->shape.y, rectangle->width, rectangle->height);
 }
 
-struct Shape* shapeCreate(int x, int y)
+int main(void)
 {
-	CREATE_OBJECT(struct Shape, shape);
-	CREATE_OBJECT(struct Functions, functions);
-	functions->draw = &draw_shape;
-	shape->functions = functions;
-	shape->x = x;
-	shape->y = y;
-	return shape;
-}
-
-struct Shape* circleCreate(int x, int y, int radius)
-{
-	CREATE_OBJECT(struct Circle, circle);
-	circle->shape = *shapeCreate(x, y);
-	ADD_FUNCTION(circle, draw, draw_circle);
-	circle->radius = radius;
-	return circle;
-}
-
-struct Shape* rectangleCreate(int x, int y, int width, int height)
-{
-	CREATE_OBJECT(struct Rectangle, rectangle);
-	rectangle->shape = *shapeCreate(x, y);
-	ADD_FUNCTION(rectangle, draw, draw_rectangle);
-	rectangle->width = width;
-	rectangle->height = height;
-	return rectangle;
-}
-
-int main()
-{
-	struct Shape* shape = shapeCreate(1, 4);
-	struct Circle* circle = circleCreate(1, 2, 3);
-	struct Rectangle* rectangle = rectangleCreate(1, 10, 5, 10);
-	draw(shape);
-	draw(circle);
-	draw(rectangle);
+    struct Functions base = { draw_shape };
+    struct Functions circles = { draw_circle };
+    struct Functions rectangles = { draw_rectangle };
+    struct Shape shape = { 1, 4, &base };
+    struct Circle circle = { { 1, 2, &circles }, 3 };
+    struct Rectangle rectangle = { { 1, 10, &rectangles }, 5, 10 };
+    draw(&shape);
+    draw(&circle.shape);
+    draw(&rectangle.shape);
 }

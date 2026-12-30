@@ -1,20 +1,22 @@
+#include <cstring>
+#include <cstdint>
 #pragma once
 #include <iostream>
 #include <fstream>
 
 void encipher(
-	const unsigned long* const v,
-	unsigned long* const w,
-	const unsigned long* const k)
+	const std::uint32_t* const v,
+	std::uint32_t* const w,
+	const std::uint32_t* const k)
 {
-	static_assert(sizeof(long) == 4, "Wrong size of long for TEA");
+	static_assert(sizeof(std::uint32_t) == 4, "Wrong size of long for TEA");
 
-	unsigned long y = v[0];
-	unsigned long z = v[1];
-	unsigned long sum = 0;
-	const unsigned long delta = 0x9E3779B9;
+	std::uint32_t y = v[0];
+	std::uint32_t z = v[1];
+	std::uint32_t sum = 0;
+	const std::uint32_t delta = 0x9E3779B9;
 
-	for (unsigned long n = 32; n-- > 0; )
+	for (std::uint32_t n = 32; n-- > 0; )
 	{
 		y += (z << 4 ^ z >> 5) + z ^ sum + k[sum & 3];
 		sum += delta;
@@ -25,18 +27,18 @@ void encipher(
 }
 
 void decipher(
-	const unsigned long* const v,
-	unsigned long* const w,
-	const unsigned long* const k)
+	const std::uint32_t* const v,
+	std::uint32_t* const w,
+	const std::uint32_t* const k)
 {
-	static_assert(sizeof(long) == 4, "Wrong size of long for TEA");
+	static_assert(sizeof(std::uint32_t) == 4, "Wrong size of long for TEA");
 
-	unsigned long y = v[0];
-	unsigned long z = v[1];
-	unsigned long sum = 0xC6EF3720;
-	const unsigned long delta = 0x9E3779B9;
+	std::uint32_t y = v[0];
+	std::uint32_t z = v[1];
+	std::uint32_t sum = 0xC6EF3720;
+	const std::uint32_t delta = 0x9E3779B9;
 
-	for (unsigned long n = 32; n-- > 0; )
+	for (std::uint32_t n = 32; n-- > 0; )
 	{
 		z -= (y << 4 ^ y >> 5) + y ^ sum + k[sum >> 11 & 3];
 		sum -= delta;
@@ -51,7 +53,7 @@ void messageSent(
 	const std::string& outfile,
 	std::string& key)
 {
-	const int nchar = 2 * sizeof(long);
+	const int nchar = 2 * sizeof(std::uint32_t);
 	const int kchar = 2 * nchar;
 
 	while (key.size() < kchar)
@@ -66,10 +68,11 @@ void messageSent(
 		throw std::runtime_error("Wrong file name");
 	}
 
-	const unsigned long* k = reinterpret_cast<const unsigned long*>(key.data());
-	unsigned long outptr[2];
-	char inbuf[nchar];
-	unsigned long* inptr = reinterpret_cast<unsigned long*>(inbuf);
+	std::uint32_t k[4];
+	std::memcpy(k, key.data(), sizeof k);
+	std::uint32_t outptr[2];
+	std::uint32_t inptr[2]{};
+	char* inbuf = reinterpret_cast<char*>(inptr);
 	int count = 0;
 
 	while (inf.get(inbuf[count]))
@@ -89,9 +92,9 @@ void messageSent(
 		while (count != nchar)
 		{
 			inbuf[count++] = '0';
-			encipher(inptr, outptr, k);
-			outf << outptr[0] << ' ' << outptr[1] << ' ';
 		}
+		encipher(inptr, outptr, k);
+		outf << outptr[0] << ' ' << outptr[1] << ' ';
 	}
 }
 
@@ -100,7 +103,7 @@ void messageReceive(
 	const std::string& outfile,
 	std::string& key)
 {
-	const int nchar = 2 * sizeof(long);
+	const int nchar = 2 * sizeof(std::uint32_t);
 	const int kchar = 2 * nchar;
 
 	while (key.size() < kchar)
@@ -115,16 +118,18 @@ void messageReceive(
 		throw std::runtime_error("Wrong file name");
 	}
 
-	const unsigned long* k = reinterpret_cast<const unsigned long*>(key.data());
-	unsigned long inptr[2];
+	std::uint32_t k[4];
+	std::memcpy(k, key.data(), sizeof k);
+	std::uint32_t inptr[2];
 	char outbuf[nchar + 1];
 	outbuf[nchar] = 0;
-	unsigned long* outptr = reinterpret_cast<unsigned long*>(outbuf);
+	std::uint32_t outptr[2];
 	inf.setf(std::ios_base::hex, std::ios_base::basefield);
 
 	while (inf >> inptr[0] >> inptr[1])
 	{
 		decipher(inptr, outptr, k);
+		std::memcpy(outbuf, outptr, nchar);
 		outf << outbuf;
 	}
 }

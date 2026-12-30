@@ -1,7 +1,10 @@
+#include <iostream>
+#include <vector>
 double* high(double* first, double* last)
 {
-	double h = -1;
-	double* high;
+	if (first == last) return last;
+	double h = *first;
+	double* high = first;
 	for (double* p = first; p != last; ++p)
 	{
 		if (h < *p)
@@ -12,6 +15,11 @@ double* high(double* first, double* last)
 	}
 	return high;
 }
-double* jack_high = high(jack_data, jack_data + jack_count);
-vector<double>& v = *jill_data;
-double* jill_high = high(&v[0], &v[0] + v.size());
+// Example calls from the text, with the input ranges supplied by the caller.
+void compare_ranges(double* jack_data, int jack_count, std::vector<double>& jill_data)
+{
+    if (!jack_data || jack_count <= 0 || jill_data.empty()) return;
+    double* jack_high = high(jack_data, jack_data + jack_count);
+    double* jill_high = high(jill_data.data(), jill_data.data() + jill_data.size());
+    std::cout << *jack_high << ' ' << *jill_high << '\n';
+}

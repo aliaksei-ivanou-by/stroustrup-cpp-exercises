@@ -1,4 +1,6 @@
-﻿#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
 void print_char(char* p, int x)
 {
@@ -15,10 +17,12 @@ int main()
 	char* word2 = "World!";
 	int length = strlen(word1) + strlen(word2) + 2;
 	char* full = (char*)malloc(sizeof(char) * length);
+	if (!full) return 1;
 	strcpy(full, word1);
 	strcat(full, " ");
 	strcat(full, word2);
 	printf("%s\n", full);
+	free(full);
 
 	// 3
 	print_char("foo", 7);

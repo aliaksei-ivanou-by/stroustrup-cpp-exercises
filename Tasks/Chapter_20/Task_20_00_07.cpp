@@ -1,3 +1,4 @@
+#include <cstring>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -57,7 +58,7 @@ void funcChar(const char myChar[])
 	}
 	}
 	char newChar[6];
-	strcpy_s(newChar, myChar);
+	if (strlen(myChar) < sizeof newChar) std::memcpy(newChar, myChar, strlen(myChar) + 1);
 }
 
 void funcVector(const std::vector<char>& myVector)

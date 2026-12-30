@@ -5,7 +5,7 @@
 
 struct bad_from_string : std::bad_cast
 {
-	const char* what() const
+	const char* what() const noexcept override
 	{
 		return "bad cast from string";
 	}

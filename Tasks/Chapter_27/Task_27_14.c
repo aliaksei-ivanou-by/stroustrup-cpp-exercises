@@ -1,3 +1,5 @@
+#include <time.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 struct Statistics
@@ -8,32 +10,30 @@ struct Statistics
 	double median;
 };
 
-inline int rand_int(int min, int max)
+static int cmp(const void* a, const void* b)
 {
-	return rand() & (max - min) + min;
+    const int i = *(const int*)a;
+    const int j = *(const int*)b;
+    return (i > j) - (i < j);
 }
 
-int cmp(const int* i, const int* j)
-{
-	return *i - *j;
-}
-
-double median(const int arr[], const int size)
+double median(int arr[], const int size)
 {
 	qsort(arr, size, sizeof(int), cmp);
 	if (size % 2 == 1)
 	{
-		return arr[size / 2 + 1];
+		return arr[size / 2];
 	}
 	else
 	{
-		return (arr[size / 2] + arr[size / 2 + 1]) / 2;
+		return ((double)arr[size / 2 - 1] + arr[size / 2]) / 2;
 	}
 }
 
-struct Statistics* get_statistics(const int arr[], const int size)
+struct Statistics* get_statistics(int arr[], const int size)
 {
 	struct Statistics* statistics = (struct Statistics*)malloc(sizeof(struct Statistics));
+	if (!statistics) return NULL;
 	statistics->min = arr[0];
 	statistics->max = arr[0];
 	double sum = 0;
@@ -51,6 +51,7 @@ struct Statistics* get_statistics(const int arr[], const int size)
 	}
 	statistics->mean = sum / size;
 	statistics->median = median(arr, size);
+	return statistics;
 }
 
 int main()
@@ -60,7 +61,7 @@ int main()
 	int arr[5];
 	for (int i = 0; i < n; ++i)
 	{
-		arr[i] = rand_int(INT_MIN, INT_MAX);
+		arr[i] = rand();
 	}
 	for (int i = 0; i < n; ++i)
 	{
@@ -69,10 +70,12 @@ int main()
 	printf("\n");
 
 	struct Statistics* statistics = get_statistics(arr, n);
+	if (!statistics) return 1;
 
 	printf("min: %d\nmax: %d\nmean: %lf\nmedian: %lf\n",
 		statistics->min,
 		statistics->max,
 		statistics->mean,
 		statistics->median);
+	free(statistics);
 }

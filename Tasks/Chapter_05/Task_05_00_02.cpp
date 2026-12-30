@@ -18,6 +18,7 @@ int f(int x, int y, int z)
 	}
 	int area2=framed_area(1,z);
 	int area3=framed_area(y,z);
+	if (area3 == 0) return 0;
 	double ratio=double(area1)/area3;
 	int res=ratio;
 	return res;
@@ -34,5 +35,5 @@ int area(int x, int y)
 int framed_area(int x, int y)
 {
 	constexpr int frame_width=2;
-	return (area-frame_width, y-frame_width);
+	return area(x-frame_width, y-frame_width);
 }

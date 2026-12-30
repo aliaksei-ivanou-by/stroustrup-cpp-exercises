@@ -2,7 +2,7 @@
 #include "vector"
 int main ()
 {
-	int n=100;
+	constexpr int n=100;
 	int a[n+1];
 	for (int i=2; i<=n; i++)
 	{

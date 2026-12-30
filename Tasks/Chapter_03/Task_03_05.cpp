@@ -3,7 +3,7 @@ int main()
 {
 	std::cout<<"Please, enter 2 double numbers: \n";
 	double val1=0, val2=0;
-	std::cin>>val1>>val2;
+	if (!(std::cin >> val1 >> val2)) return 1;
 	if (val1>val2)
 	{
 		std::cout<<"Max is val1 = "<<val1<<"\n";
@@ -17,6 +17,10 @@ int main()
 	std::cout<<"Sum val1 and val2 = "<<val1+val2<<"\n";
 	std::cout<<"Difference val1 and val2 = "<<val1-val2<<"\n";
 	std::cout<<"Multiplication val1 and val2 = "<<val1*val2<<"\n";
+	if (val2 == 0) {
+		std::cerr << "Division by zero\n";
+		return 1;
+	}
 	std::cout<<"Number division val1 and val2 = "<<val1/val2<<"\n";
 	return 0;
 }

@@ -63,7 +63,11 @@ int Graph_lib::Clock::get_seconds()
 {
 	struct tm newtime;
 	time_t now = time(0);
-	localtime_s(&newtime, &now);
+	#ifdef _WIN32
+    localtime_s(&newtime, &now);
+#else
+    localtime_r(&now, &newtime);
+#endif
 	int seconds = newtime.tm_sec;
 	return seconds;
 }
@@ -72,7 +76,11 @@ int Graph_lib::Clock::get_minutes()
 {
 	struct tm newtime;
 	time_t now = time(0);
-	localtime_s(&newtime, &now);
+	#ifdef _WIN32
+    localtime_s(&newtime, &now);
+#else
+    localtime_r(&now, &newtime);
+#endif
 	int minutes = newtime.tm_min;
 	return minutes;
 }
@@ -81,7 +89,11 @@ int Graph_lib::Clock::get_hours()
 {
 	struct tm newtime;
 	time_t now = time(0);
-	localtime_s(&newtime, &now);
+	#ifdef _WIN32
+    localtime_s(&newtime, &now);
+#else
+    localtime_r(&now, &newtime);
+#endif
 	int hours = newtime.tm_hour;
 	return hours;
 }

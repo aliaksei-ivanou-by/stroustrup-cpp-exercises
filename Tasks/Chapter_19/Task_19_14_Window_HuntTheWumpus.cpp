@@ -1,7 +1,7 @@
 #include "Task_19_14_Window_HuntTheWumpus.h"
 
 Window_HuntTheWumpus::Window_HuntTheWumpus() :
-	Window{ Point{ 10, 10 }, 620, 530, "Hunt the Wumpus" },
+	Graph_lib::Window{ Point{ 10, 10 }, 620, 530, "Hunt the Wumpus" },
 	buttonNewGame{ Point{10, 10}, 300, 30, "New Game 'Hunt the Wumpus'", cbButtonNewGame },
 	boxMyRoomNumber{ Point{10, 50}, 300, 30, "" },
 	boxConnectedRooms{ Point{10, 90}, 300, 30, "" },

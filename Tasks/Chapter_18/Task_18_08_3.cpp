@@ -1,3 +1,4 @@
+#include <cstring>
 #include <iostream>
 #include "std_lib_facilities.h"
 
@@ -9,7 +10,7 @@ bool is_palindrome(const char* first, const char* last)
 		{
 			return false;
 		}
-		return is_palindrom(first + 1, last - 1);
+		return is_palindrome(first + 1, last - 1);
 	}
 	return true;
 }

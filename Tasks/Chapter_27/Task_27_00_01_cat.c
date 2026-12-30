@@ -1,4 +1,6 @@
-﻿#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
 char* cat(const char* id, const char* addr)
 {
@@ -9,7 +11,8 @@ char* cat(const char* id, const char* addr)
 	res = (char*)malloc(sz);
 	if (!res)
 	{
-		perror("Can't allocate memory\n");
+		perror("Allocation failed");
+		return NULL;
 	}
 	strcpy(res, id);
 	res[idLength] = '@'; /* NOT idLength + 1 */
@@ -21,8 +24,10 @@ char* cat(const char* id, const char* addr)
 
 int main()
 {
-	char* id = "aliaksei.ivanou.by";
-	char* domen = "icloud.com";
+	char* id = "student";
+	char* domen = "example.org";
 	char* email = cat(id, domen);
+	if (!email) return 1;
 	printf("%s\n", email);
+	free(email);
 }
